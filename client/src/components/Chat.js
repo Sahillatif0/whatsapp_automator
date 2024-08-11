@@ -1,12 +1,12 @@
 import React from 'react'
 
-const Chat = () => {
+const Chat = (props) => {
   return (
     <div className='singleChat d-flex'>
       <div className="chat-dp"></div>
       <div className="single-chat-box d-flex flex-dir-col">
-          <p className='chat-name'>Sahil Latif</p>
-          <p className='chat-last-message'>Sahil: Hey! How are you</p>
+          <p className='chat-name'>{props.name}</p>
+          <p className='chat-last-message'>{props.lastMessage}</p>
       </div>
       <div className="single-chat-icons">
         <p className="last-message-time">11:30 AM</p>

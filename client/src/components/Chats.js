@@ -1,16 +1,16 @@
 import React from 'react'
 import Chat from './Chat'
 import Navbar from './Navbar'
+import chatsJson from '../chats.json';
 
 const Chats = () => {
-  let client = true;
-  let co = [1,2,3,4,5,6,7,8,9,10,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1];
   return (
     <div className='chats-container d-flex flex-dir-col'>
-        <Navbar/>
+        <Navbar option={'chats'}/>
+        {console.log(chatsJson.length)}
         <div className='all-chats'>
-        {co.map(()=>{
-          return (<Chat/>)
+        {chatsJson.map((chat)=>{
+          return (<Chat name={chat.name} lastMessage={chat.lastMessage.body}/>)
         })}
         </div>
     </div>
