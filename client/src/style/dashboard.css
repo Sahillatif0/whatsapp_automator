@@ -1,3 +1,9 @@
+html{
+    --textWhite: rgba(230,230,230,0.8);
+    --backgroundClr: rgb(49 45 45);
+    --message-width: 250px;
+    --message-height: 250px;
+}
 *{
     box-sizing: border-box;
     color: white;
@@ -7,8 +13,6 @@
 body{
     margin: 0;
     padding: 0;
-    --textWhite: rgba(230,230,230,0.8);
-    --backgroundClr: rgb(49 45 45);
 }
 .d-flex{
     display: flex;
@@ -38,6 +42,7 @@ body{
 .all-chats{
     height: calc(100% - 100px);
     overflow-x: auto;
+    scroll-behavior: smooth;
 }
 *::-webkit-scrollbar{
     transition: all 3s ease;
@@ -95,7 +100,7 @@ body{
     /* background: url(../pf.png); */
     width: 100%;
     height: calc(100% - 120px);
-    padding: 20px 200px;
+    padding: 20px 0px;
     padding-top: 0px;
     overflow-y: scroll;
 }
@@ -104,6 +109,32 @@ body{
     height: 50px;
     background: var(--backgroundClr);
     padding: 5px;
+}
+.sendMessage-box-con{
+    position: relative;
+    width: 100%;
+    height: max-content;
+    /* padding-top: 10px; */
+    background: var(--backgroundClr);
+}
+.sendMessage-box-con .quoted-message-box{
+    width: calc(100% - 150px);
+    margin: 10px 10px 0px 10px;
+    margin-left: auto;
+}
+.quoted-message-cancel{
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 73px);
+    width: 50px;
+    right: 10px;
+    top: calc((100% - 85px)/2);
+    cursor: pointer;
+    border-radius: 8px;
+}
+.quoted-message-cancel:hover{
+    background: #e2e2e248;
 }
 i{
     font-size: 17px;
@@ -153,9 +184,10 @@ i{
     position: absolute;
     color: rgb(12, 177, 48);
     margin: 18px 5px;
-    background: rgb(12, 177, 48);
+    background: #1daa61;
     width: 4px;
     height: 17px;
+    z-index: 100;
 }
 .search-chats{
     width: 98%;
@@ -195,6 +227,37 @@ i{
     background: url(../../public/pp.png);
     background-size: cover;
     background-position: center;
+}
+.status-border{
+    position: relative;
+
+}
+.status-border .segment{
+    border: 2px solid #1daa61;
+    color: rgb(90, 90, 90);
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    top: -2px;
+    left: -2px;
+}
+.status-border .segment {
+    position: absolute;
+  }
+.viewed-segment{
+    border-color: var(--textWhite);
+
+}
+.updates-para-back{
+    background: var(--backgroundClr);
+    padding-left: 12px;
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    height: 25px;
+}
+.updates-para{
+    color: var(--textWhite);
 }
 .single-chat-box{
     width: calc(100% - 100px);
@@ -312,6 +375,7 @@ i{
     padding: 8px;
     border-radius: 5px;
     height: max-content;
+    cursor: pointer;
 }
 .media-options *{
     font-size: 15px;
@@ -330,8 +394,98 @@ i{
 .message-place{
     width: 100%;
     height: auto;
-    box-sizing: content-box;
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 3px 200px;
+    align-items: center;
+}
+.message-space{
+    position: relative;
+    align-items: center;
+    width: 100%;
+}
+.float-left{
+    float: left;
+}
+.float-right{
+    justify-content: end;
+    float: right;
+}
+@keyframes showIcon{
+    0% {margin: 0px -30px;}
+    100% {margin: 0px 5px;}
+}
+.message-options-icons{
+    background-color: #202020;
+    height: max-content;
+    border-radius: 15px;
+    padding: 5px;
+    margin: 0 5px;
+    transition: all 5ms ease;
+    animation: showIcon ease 0.8s;
+}
+.message-options-icons:hover{
+    background-color: var(--backgroundClr);
+}
+.message-options-icons i{
+    padding: 0 3px;
+    font-size: 15px;
+    color: var(--textWhite);
+}
+.message-options{
+    position: absolute;
+    top: calc(50% + 15px);
+    left: var(--message-width);
+    width: 250px;
+    height: max-content;
+    background: #2b2b2b;
+    border-radius: 10px;
+    padding: 5px;
+    z-index: 5;
+    box-sizing: border-box;
+}
+.message-options-fromMe{
+    left: calc(75.8% - var(--message-width));
+}
+.message-emojis{
+    width: 100%;
+    padding: 3px 10px;
+}
+.message-emoji{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 35px;
+    font-size: 22px;
+    border-radius: 50%;
+    text-align: center;
+    cursor: pointer;
+}
+.message-emoji:hover{
+    background: rgba(66, 63, 63, 0.7);
+}
+hr{
+    height: 1px;
+    width: 100%;
+    border-color: #ffffff88;
+    opacity: 0.1;
     margin: 2px 0px;
+}
+.message-option{
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.message-option:hover{
+    background: rgba(66, 63, 63, 0.7);
+}
+.message-option-icon{
+    height: 100%;
+    width: 25px;
+    margin: 0px 5px;
 }
 .chat-message{
     position: relative;
@@ -341,7 +495,8 @@ i{
     width: max-content;
     min-width: 250px;
     max-width: 90%;
-    padding: 5px 10px;
+    --message-width: max-content;
+    padding: 7px 10px;
     box-sizing: content-box;
     justify-content: space-between;
 }
@@ -363,11 +518,9 @@ i{
 }
 .sent-message{
     background: #005b4ae8;
-    float: right;
 }
 .received-message{
     background: #3a3a3a;
-    float: left;
 }
 .arrow-down{
     background: var(--backgroundClr);
@@ -392,13 +545,16 @@ font-size: 20px;
     font-size: 10px;
     margin: 0px 5px;
 }
+.time_and_status span{
+    margin-bottom: -2px;
+}
 .message-read *{
-    color: #53bdeb;
+    color: #53bdeb !important;
 }
 .message-del *{
     color: #b5ece288;
 }
-.sent-message .time_and_status span,.sent-message .time_and_status p{
+.time_and_status *{
     color: #b5ece288;
 }
 .received-message .time_and_status p{
@@ -409,6 +565,7 @@ font-size: 20px;
 }
 .message-text{
    width: calc(100% - 70px);
+   white-space: pre-line;
 }.message-text *{
     display: contents;
     height: max-content;
@@ -479,12 +636,78 @@ background-color: #53bdeb;
     align-items: center;
     justify-content: space-between;
 }
+.forwarded *{
+    color: var(--textWhite);
+    font-size: 11px;
+    font-style: italic;
+    opacity: 0.5;
+}
+.forwarded i{
+    margin-top: 4px;
+}
+.forwarded-p{
+    margin: 0px 5px;
+    font-size: 14px;
+}
 .message-img{
+    position: relative;
     width: 300px;
     height: 300px;
     background-size: cover;
     background-position: center;
     justify-content: flex-end;
+}
+.no-caption{
+    justify-content: flex-end;
+    bottom: 10px;
+    right: 15px;
+}.no-caption *:not(.message-read *){
+    color: #fff !important;
+}
+.select-options{
+    position: absolute;
+    background: #2b2b2b;
+    padding: 5px;
+    border-radius: 8px;
+    width: 180px;
+}
+.select-option{
+    padding: 10px;
+    border-radius: 5px;
+}
+.select-option *{
+    margin-right: 15px;
+}
+.select-option:hover{
+    background: #3a3a3a;
+}
+.video-play-icon{
+    position: relative;
+    z-index: 1;
+    margin: auto;
+    padding: 10px 13px;
+}
+.video-play-icon::before{
+    position: absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    opacity: 0.5;
+    border-radius: 5px;
+}
+.video-play-duration{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 5px 10px;
+}
+.video-play-duration *{
+    font-size: 11px;
+    margin: 0 2px;
 }
 .img-caption-box{
     justify-content: space-between;
@@ -542,4 +765,54 @@ background-color: #53bdeb;
     font-size: larger;
     text-align: center;
     opacity: 0.2;
+}
+
+/* SelectNavbar style */
+.select-navbar{
+    justify-content: space-between;
+}
+.nav-select-options{
+    margin-right: 20px;
+    align-items: center;
+}
+.nav-select-option{
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 0 5px;
+    color: (var(--textWhite));
+}
+.nav-select-option:hover, .nav-cancel{
+    background: #3a3a3a;
+}
+.nav-cancel{
+    padding: 8px 15px;
+    height: fit-content;
+}
+.nav-cancel:hover{
+    background: #424242;
+}
+.disabled *{
+    color: #757575;
+}
+.disabled:hover{
+    background: initial;
+}
+
+/* in SingleMessage */
+.select-check{
+    position: relative;
+    right: 20px;
+}
+.select-square{
+    color: #bbb7b7ab;
+    font-size: 20px;
+}
+.green-square{
+    color: #02834d;
+}
+.message-place-select:hover{
+    background: #75757569;
+}
+.message-place-selected{
+    background: #0558472d;
 }

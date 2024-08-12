@@ -5,8 +5,9 @@ const Chat = (props) => {
     <div className='singleChat d-flex'>
       <div className="chat-dp"></div>
       <div className="single-chat-box d-flex flex-dir-col">
-          <p className='chat-name'>{props.name}</p>
-          <p className='chat-last-message'>{props.lastMessage}</p>
+          <p className='chat-name'>{((props.name.length>30)?props.name.substr(0,30) + '...':props.name)}</p>
+          <p className='chat-last-message'>{((props.lastMessage.length>35)?props.lastMessage.substr(0,35) + '...':props.lastMessage)}</p>
+          {/* <p className='chat-last-message'>{props.lastMessage}</p> */}
       </div>
       <div className="single-chat-icons">
         <p className="last-message-time">11:30 AM</p>

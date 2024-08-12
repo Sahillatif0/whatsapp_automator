@@ -1,14 +1,18 @@
 import React, { useRef, useState } from 'react'
 import data from '@emoji-mart/data'
 import Picker from '@emoji-mart/react'
+import QuotedMessage from './QuotedMessage';
 
 
-const MessageSend = () => {
+const MessageSend = ({quotedMessage, isReply, getisReply}) => {
   const micIconRef = useRef(null);
   const sendIconRef = useRef(null);
+  const uploadRef = useRef(null);
   const [message, setmessage] = useState('');
   const [showPicker, setShowPicker] = useState(false);
-  const [showMedia, setShowMedia] = useState(false)
+  const [showMedia, setShowMedia] = useState(false);
+  const [isReplyMsg, setReplyMsg] = useState(getisReply());
+  const [file, setFile] = useState(null);
   const onHandleChange = async (e)=>{
     setmessage(e.target.value)
     onStartType();
@@ -25,6 +29,9 @@ const MessageSend = () => {
       return prevMessage;
     });
   };
+  const onCancelClick = ()=>{
+    isReply(false);
+  }
   const toggleEmojiPicker = (e) => {
     setShowPicker(!showPicker);
   };
@@ -38,11 +45,26 @@ const MessageSend = () => {
      if(!(e.target.id === 'smile-emoji' || e.target.id === 'smile-emoji-box') && showPicker)
       setShowPicker(false);
   }
+  const uploadHandler = ()=>{
+    console.log('clicked')
+    uploadRef.current.click();
+    // return (<input type='file'/>)
+  }
+  const changeFile = (e)=>{
+    let fileToUpload = e.target.files[0];
+    // setFile(URL.createObjectURL(fileToUpload));
+    console.log(fileToUpload);
+  }
   window.addEventListener('click',(e)=>{
     if(!(e.target.closest('.media-options-box')) && !(e.target.closest('.message-box-icons-box') || e.target.closest('.fal')))
       setShowMedia(false);
   })
   return (
+    <div className='sendMessage-box-con d-flex flex-dir-col'>
+    {getisReply() && <><QuotedMessage sent={false} sender={quotedMessage._data.author.user} qMessage={quotedMessage._data.body} isOnlyImage={false} isImage={false} qImageUrl={null}/>
+    <div className="quoted-message-cancel d-flex" onClick={onCancelClick}>
+      <i className="fal fa-circle-xmark"></i>
+    </div></>}
     <div className='sendMessage-box d-flex'>
       <div className="message-box-icons-box" id='smile-emoji-box' onClick={toggleEmojiPicker}>
         <i className="fal fa-smile" id='smile-emoji'></i>
@@ -57,10 +79,11 @@ const MessageSend = () => {
       </div>
       {showMedia && (
       <div className="media-options-box d-flex flex-dir-col">
-        <div className="media-options d-flex">
+        <div className="media-options d-flex" onClick={uploadHandler}>
           <div className="media-icons">
           <i className="fal fa-image"></i></div>
           <p>Photos & videos</p>
+          <input type='file' style={{display: 'none'}} accept="image/*;capture=camera" capture='user' ref={uploadRef} onChange={changeFile}/>
         </div>
         <div className="media-options d-flex">
           <div className="media-icons">
@@ -97,6 +120,7 @@ const MessageSend = () => {
       <div className="message-box-icons-box disp-non" ref={sendIconRef}>
         <i className="fal fa-send"></i>
       </div>
+    </div>
     </div>
   )
 }
