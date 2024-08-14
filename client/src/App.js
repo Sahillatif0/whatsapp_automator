@@ -28,9 +28,6 @@ function App() {
       chatViewOpen: false,
       setChatViewOpen: (val)=>
       {setdata((prevData)=>({...prevData, chatViewOpen: val}));},
-      voiceMessageRecordTab: false,
-      setVoiceMessageRecordTab: (val)=>
-        {setdata((prevData)=>({...prevData, chatViewOpen: val}));},
     }
   )
   return (
