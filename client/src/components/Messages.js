@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useContext, useEffect } from 'react'
 import TextMessage from './TextMessage'
 import ImgMessage from './ImgMessage'
 import ImageDecode from './ImageDecode'
@@ -6,10 +6,11 @@ import Allmessages from '../msgs.json'
 import json from '../medias.json'
 import data from '../data.json'
 import SingleMessage from './SingleMessage'
+import { myContext } from '../context/context'
 
-const Messages = (props) => {
-  let messagesD = Allmessages[17];
-  
+const Messages = () => {
+  const {chatNo} = useContext(myContext);
+  let messagesD = Allmessages[chatNo];
   // const imgSrc = `data:${jsonObject.mimetype};base64,${btoa(unescape(encodeURIComponent(jsonObject.directPath)))}`;
   // useEffect(() => {
     
@@ -22,7 +23,7 @@ const Messages = (props) => {
       {messagesD.map((message)=>{
         // if(!message.type==='image')
         // return (<img src={imgSrc} alt="Converted image" width={jsonObject.width} height={jsonObject.height} />)
-          return (<SingleMessage message={message} getQMsg={props.getQMsg}/>)
+          return (<SingleMessage message={message}/>)
           // return (<TextMessage sent={message._data.id.fromMe} isQuoted={message.hasQuotedMsg} isMedia={false} qMessage={quoteMsg} isForwarded={message.isForwarded} key={message._data.id.id} uniqId={message._data.id.id} first={true} message={message.body} />)
       // else
           // return (<ImgMessage sent={message._data.id.fromMe} key={message._data.id.id} uniqId={message._data.id.id} imageUrl={message.} first={true} message={message.body} />)

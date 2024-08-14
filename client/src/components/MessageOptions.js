@@ -1,5 +1,6 @@
-import React, {useEffect, useState,useRef } from 'react'
+import React, {useEffect, useState,useRef,useContext } from 'react'
 import OptionsEmoji from './OptionsEmoji';
+import { myContext } from '../context/context';
 
 const MessageOptions = (props) => {
     const [ToggleOptions, setToggleOptions] = useState(false);
@@ -7,6 +8,7 @@ const MessageOptions = (props) => {
     const [isTop, setisTop] = useState(true);
     const msg_opt = useRef(null)
     const messageOptsRef = useRef(null)
+    const {setSelectMsgsView} = useContext(myContext);
     const onshow = ()=>{
         setToggleOptions(!ToggleOptions);
         setTimeout(() => {
@@ -14,7 +16,6 @@ const MessageOptions = (props) => {
                 const rect = messageOptsRef.current.getBoundingClientRect();
                 const height = messageOptsRef.current.offsetHeight;
                 if(rect.top+height+50 > window.innerHeight){
-                    console.log(rect.top+height);
                     messageOptsRef.current.style.top = `calc(${-height}px + 50% - 20px)`;
                     setisTop(false);
                 }
@@ -31,7 +32,6 @@ const MessageOptions = (props) => {
         const neighborElement = msg_opt.current.previousElementSibling;
         if(neighborElement){
           document.documentElement.style.setProperty('--message-width', (neighborElement.offsetWidth+4)+'px')
-          console.log(neighborElement.offsetWidth);
         }
       }
         // eslint-disable-next-line
@@ -79,7 +79,7 @@ const MessageOptions = (props) => {
     </div>
         Delete for me
     </div>
-    <div className="message-option">
+    <div className="message-option" onClick={()=>{setSelectMsgsView(true)}}>
         <div className="message-option-icon">
         <i className="fal fa-square-check"></i>
     </div>

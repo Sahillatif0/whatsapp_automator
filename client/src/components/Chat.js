@@ -1,8 +1,10 @@
-import React from 'react'
+import React,{useContext} from 'react'
+import { myContext } from '../context/context';
 
 const Chat = (props) => {
+  let {setChatNo, setChatViewOpen} = useContext(myContext);
   return (
-    <div className='singleChat d-flex'>
+    <div className='singleChat d-flex' onClick={()=>{setChatNo(props.ind); setChatViewOpen(true)}}>
       <div className="chat-dp"></div>
       <div className="single-chat-box d-flex flex-dir-col">
           <p className='chat-name'>{((props.name.length>30)?props.name.substr(0,30) + '...':props.name)}</p>

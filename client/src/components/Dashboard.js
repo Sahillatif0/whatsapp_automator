@@ -1,21 +1,20 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import Sidebar from './Sidebar'
 import Chats from './Chats'
 import Calls from './Calls'
 import Statuses from './Statuses'
 import ChatView from './ChatView'
+import InfoView from './InfoView'
 import '../style/dashboard.css'
+import { myContext } from '../context/context'
 
 export const Dashboard = () => {
-  const [middleElement, setmiddleElement] = useState('chats')
-  const changeOption = (active)=>{
-    setmiddleElement(active);
-  }
+  const {middleLayout, chatViewOpen} = useContext(myContext)
   return (
     <div className='dashboard-container d-flex'>
-    <Sidebar changeOption={changeOption}/>
-    {(middleElement==='chats')?<Chats/>:(middleElement==='calls')?<Calls/>:<Statuses/>}
-    <ChatView/>
+    <Sidebar/>
+    {(middleLayout==='chats')?<Chats/>:(middleLayout==='calls')?<Calls/>:<Statuses/>}
+    {chatViewOpen ? <ChatView/>: <InfoView/>}
     </div>
   )
 }

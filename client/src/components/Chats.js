@@ -7,10 +7,9 @@ const Chats = () => {
   return (
     <div className='chats-container d-flex flex-dir-col'>
         <Navbar option={'chats'}/>
-        {console.log(chatsJson.length)}
         <div className='all-chats'>
-        {chatsJson.map((chat)=>{
-          return (<Chat name={chat.name} lastMessage={chat.lastMessage.body}/>)
+        {chatsJson.map((chat, ind)=>{
+          return (<Chat ind={ind} name={chat.name} lastMessage={chat.lastMessage.body}/>)
         })}
         </div>
     </div>

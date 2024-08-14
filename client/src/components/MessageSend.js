@@ -1,18 +1,19 @@
-import React, { useRef, useState } from 'react'
+import React, { useContext, useRef, useState } from 'react'
 import data from '@emoji-mart/data'
 import Picker from '@emoji-mart/react'
 import QuotedMessage from './QuotedMessage';
+import { myContext } from '../context/context';
 
 
-const MessageSend = ({quotedMessage, isReply, getisReply}) => {
+const MessageSend = () => {
   const micIconRef = useRef(null);
   const sendIconRef = useRef(null);
   const uploadRef = useRef(null);
   const [message, setmessage] = useState('');
   const [showPicker, setShowPicker] = useState(false);
   const [showMedia, setShowMedia] = useState(false);
-  const [isReplyMsg, setReplyMsg] = useState(getisReply());
   const [file, setFile] = useState(null);
+  const {isReply, setIsReply, replyMsg, setVoiceMessageRecordTab} = useContext(myContext);
   const onHandleChange = async (e)=>{
     setmessage(e.target.value)
     onStartType();
@@ -30,7 +31,7 @@ const MessageSend = ({quotedMessage, isReply, getisReply}) => {
     });
   };
   const onCancelClick = ()=>{
-    isReply(false);
+    setIsReply(false);
   }
   const toggleEmojiPicker = (e) => {
     setShowPicker(!showPicker);
@@ -46,7 +47,6 @@ const MessageSend = ({quotedMessage, isReply, getisReply}) => {
       setShowPicker(false);
   }
   const uploadHandler = ()=>{
-    console.log('clicked')
     uploadRef.current.click();
     // return (<input type='file'/>)
   }
@@ -61,7 +61,7 @@ const MessageSend = ({quotedMessage, isReply, getisReply}) => {
   })
   return (
     <div className='sendMessage-box-con d-flex flex-dir-col'>
-    {getisReply() && <><QuotedMessage sent={false} sender={quotedMessage._data.author.user} qMessage={quotedMessage._data.body} isOnlyImage={false} isImage={false} qImageUrl={null}/>
+    {isReply && <><QuotedMessage sent={false} sender={replyMsg._data.author.user} qMessage={replyMsg._data.body} isOnlyImage={false} isImage={false} qImageUrl={null}/>
     <div className="quoted-message-cancel d-flex" onClick={onCancelClick}>
       <i className="fal fa-circle-xmark"></i>
     </div></>}
@@ -114,7 +114,7 @@ const MessageSend = ({quotedMessage, isReply, getisReply}) => {
       <div className="message-input d-flex">
         <input type="text" name='message' value={message} onChange={onHandleChange} placeholder='Type a message'/>
       </div>
-      <div className="message-box-icons-box" ref={micIconRef}>
+      <div className="message-box-icons-box" ref={micIconRef} onClick={()=>{setVoiceMessageRecordTab(true)}}>
         <i className="fal fa-microphone"></i>
       </div>
       <div className="message-box-icons-box disp-non" ref={sendIconRef}>

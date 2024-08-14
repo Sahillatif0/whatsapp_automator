@@ -1,26 +1,18 @@
-import React, { useState } from 'react'
+import React, { useContext } from 'react'
 import ChatNavbar from './ChatNavbar'
 import SelectNavbar from './SelectNavbar'
 import Messages from './Messages'
 import MessageSend from './MessageSend'
+import { myContext } from '../context/context'
+import VoiceRecorderTab from './VoiceRecorderTab'
 
 const ChatView = () => {
-  const [qMsg, setqMsg] = useState({});
-  const [isqMsg, setisqMsg] = useState(false);
-  const getQMsg = (qMessage)=>{
-    setqMsg(qMessage);
-    setisqMsg(true);
-  }
-  const isReply = (value)=>{
-    setisqMsg(value);
-  }
-  const getisReply = ()=>{return isqMsg;}
+  const {selectMsgsView, voiceMessageRecordTab} = useContext(myContext)
   return (
     <div className='d-flex flex-dir-col chatView'>
-     <SelectNavbar/>
-     {/* <ChatNavbar/> */}
-     <Messages getQMsg={getQMsg}/>
-     <MessageSend quotedMessage={qMsg} isReply={isReply} getisReply={getisReply}/>
+     {selectMsgsView?<SelectNavbar/>:<ChatNavbar/>}
+     <Messages />
+     {voiceMessageRecordTab?<VoiceRecorderTab/>:<MessageSend/>}
     </div>
   )
 }
